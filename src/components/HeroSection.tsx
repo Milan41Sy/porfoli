@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { CONTACT_DATA, OWNER_PROFILE } from '../data/portfolio';
@@ -23,7 +23,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ introDone }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const parallaxRef = useRef<HTMLDivElement>(null);
-  const [coords, setCoords] = useState({ x: '0.00', y: '0.00' });
+  const coordsRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!introDone) return;
@@ -54,7 +54,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ introDone }) => {
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
     mouseRef.current = { x: nx, y: ny };
-    setCoords({ x: nx.toFixed(2), y: ny.toFixed(2) });
+    if (coordsRef.current) {
+      coordsRef.current.textContent = `PARALLAX [ X:${nx.toFixed(2)} // Y:${ny.toFixed(2)} ]`;
+    }
 
     if (parallaxRef.current) {
       parallaxRef.current.style.transform = `translate3d(${nx * 10}px, ${ny * 8}px, 0)`;
@@ -262,9 +264,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ introDone }) => {
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
-            <span>
-              PARALLAX [ X:{coords.x} // Y:{coords.y} ]
-            </span>
+            <span ref={coordsRef}>PARALLAX [ X:0.00 // Y:0.00 ]</span>
             <span style={{ color: '#FF2638' }}>SYSTEM STATUS: {OWNER_PROFILE.systemStatus}</span>
           </div>
         </div>

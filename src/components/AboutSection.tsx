@@ -216,7 +216,7 @@ export const AboutSection: React.FC = () => {
                   }}
                 >
                   <img
-                    src="/avatar.jpg"
+                    src={`${import.meta.env.BASE_URL}avatar.jpg`}
                     alt="Milan Sunny stylized portrait"
                     style={{
                       width: 225,

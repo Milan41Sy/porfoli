@@ -148,16 +148,19 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
     }, 460);
   };
 
-  // Allow Escape to skip intro immediately
+  const launchRef = useRef(handleLaunch);
+  launchRef.current = handleLaunch;
+
+  // Allow Escape to skip intro immediately without re-subscribing every render
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        handleLaunch();
+        launchRef.current();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const nx = (e.clientX / window.innerWidth) * 2 - 1;

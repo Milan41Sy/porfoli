@@ -2,21 +2,20 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  // Relative base ensures the production build in dist/ is 100% static and portable
+  // across root domains, subpaths (e.g. GitHub Pages), and static file hosts.
+  base: './',
   plugins: [react()],
   build: {
-    chunkSizeWarningLimit: 850,
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes('node_modules')) return undefined;
-          if (id.includes('three') || id.includes('@react-three')) {
-            return 'three-vendor';
+          if (id.includes('node_modules/three/')) {
+            return 'three-core';
           }
-          if (id.includes('gsap') || id.includes('lucide-react')) {
-            return 'motion-vendor';
-          }
-          if (id.includes('react-dom') || id.includes('react')) {
-            return 'react-vendor';
+          if (id.includes('node_modules/gsap/')) {
+            return 'gsap-vendor';
           }
           return undefined;
         },
